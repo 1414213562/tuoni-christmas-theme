@@ -1,0 +1,451 @@
+/* ============ Tuoni Christmas mod ============ */
+
+/* Santa hat: anchored inside the logo box so it scales + tracks automatically */
+.xmas-hat-host{overflow:visible !important}
+.xmas-hat{position:absolute;left:30%;bottom:66%;width:66%;max-width:36px;z-index:6;pointer-events:none;transform-origin:26% 84%;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45));animation:xmas-hatsway 3.4s ease-in-out infinite}
+@keyframes xmas-hatsway{0%,100%{transform:rotate(23deg)}50%{transform:rotate(29deg)}}
+.xmas-hat svg{display:block;width:100%;height:auto}
+
+/* Per-OS candy REPLACES the OS glyph in each beacon's OS cell */
+.os-select-cell{position:relative}
+.xmas-candy{display:inline-block;vertical-align:middle;line-height:0;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+.xmas-candy svg{width:26px;height:26px;display:block}
+
+/* Rocket launcher -> Santa's sleigh */
+i.mdi-rocket-launch-outline.xmas-iconswap{position:relative}
+i.mdi-rocket-launch-outline.xmas-iconswap::before{content:"" !important}
+.xmas-sleigh{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.xmas-sleigh svg{width:1.35em;height:1.35em;display:block;transform-box:fill-box;transform-origin:center}
+button:hover .xmas-sleigh svg,i.xmas-iconswap:hover .xmas-sleigh svg{animation:xa-sleigh .7s ease infinite}
+@keyframes xa-sleigh{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-3px) rotate(-6deg)}65%{transform:translateY(-1px) rotate(4deg)}}
+
+/* Fairy lights strung under the top bar */
+#xmas-lights{position:fixed;top:47px;left:0;right:0;height:0;z-index:2500;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start;padding:0 10px}
+/* the cord the bulbs hang from — a gently drooping dark-green wire */
+#xmas-lights::before{content:"";position:absolute;left:0;right:0;top:-2px;height:8px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 8'%3E%3Cpath d='M0 2.5 Q15 6 30 2.5' fill='none' stroke='%232d4526' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M0 2.5 Q15 6 30 2.5' fill='none' stroke='%234a7140' stroke-width='.8' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 10px top/30px 8px}
+#xmas-lights .xl{position:relative;width:8px;height:11px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--c);box-shadow:0 0 7px 1px var(--c);animation:xl-tw 1.8s infinite}
+#xmas-lights .xl::after{content:"";position:absolute;top:-3px;left:50%;transform:translateX(-50%);width:2px;height:3px;background:#263; border-radius:1px}
+@keyframes xl-tw{0%,100%{opacity:1}50%{opacity:.28}}
+/* pixel fairy-light bulbs (tinted PNG per colour, hung on the string) */
+#xmas-lights .xl.xpix{width:12px;height:16px;top:-1px;background-color:transparent !important;box-shadow:none !important;border-radius:0 !important;background-position:center;background-repeat:no-repeat;background-size:contain;image-rendering:pixelated}
+#xmas-lights .xl.xpix::after{display:none !important}
+
+/* Rudolph dashing across the terminal on command send */
+.xmas-rudolph{position:absolute;left:0;z-index:4000;pointer-events:none;will-change:transform}
+.xmas-rudolph svg{height:46px;width:auto;display:block;animation:xmas-gallop .28s ease-in-out infinite;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+@keyframes xmas-dash{from{transform:translateX(-80px)}to{transform:translateX(var(--xmas-dash-end,100vw))}}
+@keyframes xmas-gallop{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
+/* pixel reindeer: 2-frame gallop sprite (stepped background) + the gentle bob */
+.xmas-reindeer{background-size:200% 100%;background-repeat:no-repeat;image-rendering:pixelated;
+  animation:xmas-rdgallop .34s steps(2,jump-none) infinite, xmas-gallop .3s ease-in-out infinite}
+@keyframes xmas-rdgallop{from{background-position-x:0}to{background-position-x:100%}}
+
+/* Snow caps removed (read as random jagged lines) */
+.xmas-snowcap{display:none !important}
+
+/* Status dots -> glowing baubles */
+.server-dot.xmas-bauble{position:relative;overflow:visible;background:radial-gradient(circle at 32% 28%, #8ff0ab, #41c359 62%, #2c9247) !important;box-shadow:0 0 5px rgba(65,195,89,.55)}
+.server-dot.xmas-bauble::before{content:"";position:absolute;left:50%;top:-3px;transform:translateX(-50%);width:3px;height:3px;background:#e5c84a;border-radius:1px 1px 0 0}
+.server-dot.xmas-bauble::after{content:"";position:absolute;left:25%;top:19%;width:27%;height:27%;background:rgba(255,255,255,.9);border-radius:50%}
+
+/* Santa sleigh fly-past */
+.xmas-flyby{position:fixed;top:64px;left:0;z-index:8000;pointer-events:none;transform:translateX(-360px);animation:xmas-fly 6.8s linear forwards;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.xmas-flyby .fly-scene{height:50px;width:auto;display:block;overflow:visible}
+.xmas-flyby .fly-rd{animation:xmas-gallop .28s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 60%}
+@keyframes xmas-fly{0%{transform:translateX(-360px) translateY(0)}50%{transform:translateX(50vw) translateY(-16px)}100%{transform:translateX(106vw) translateY(0)}}
+
+/* Festive login / connect screen */
+#xmas-login{position:fixed;inset:0;z-index:9500;pointer-events:none}
+#xmas-login .xmas-tree{position:fixed;left:4vw;bottom:2vh;width:140px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+#xmas-login .xmas-tree svg{width:100%;height:auto}
+
+/* Gift-wrapped download icons */
+i.xmas-iconswap-gift{position:relative}
+i.xmas-iconswap-gift::before{content:"" !important}
+.xmas-gift{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.xmas-gift svg{width:1.15em;height:1.15em;display:block}
+
+/* Candy-cane striped scrollbars */
+*::-webkit-scrollbar{width:12px;height:12px}
+*::-webkit-scrollbar-track{background:rgba(255,255,255,.04)}
+*::-webkit-scrollbar-thumb{background:repeating-linear-gradient(45deg,#e5484d 0 6px,#ffffff 6px 12px);border:2px solid rgba(0,0,0,.3);border-radius:7px}
+*::-webkit-scrollbar-thumb:hover{filter:brightness(1.12)}
+
+/* Candy-cane progress / loading bars (barber-pole) */
+.v-progress-linear__determinate{background-color:#c0282d !important;
+  background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.85) 0 7px,rgba(255,255,255,0) 7px 15px) !important;
+  background-size:21px 100% !important;animation:xmas-barber .6s linear infinite}
+.v-progress-linear__indeterminate .long,.v-progress-linear__indeterminate .short{
+  background:repeating-linear-gradient(45deg,#e5484d 0 7px,#ffffff 7px 14px) !important}
+@keyframes xmas-barber{to{background-position:21px 0}}
+/* determinate circular: candy-red arc; indeterminate: a slowly spinning snowflake */
+.v-progress-circular{position:relative}
+.v-progress-circular__overlay{stroke:#e5484d !important}
+.v-progress-circular--indeterminate>svg{visibility:hidden}
+.v-progress-circular--indeterminate::before{content:"";position:absolute;inset:2%;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23e3f3ff' stroke-width='2.2' stroke-linecap='round'%3E%3Cg transform='rotate(0 24 24)'%3E%3Cpath d='M24 24 V6'/%3E%3Cpath d='M24 12 l-4 -4 M24 12 l4 -4'/%3E%3Cpath d='M24 17 l-3.2 -3.2 M24 17 l3.2 -3.2'/%3E%3C/g%3E%3Cg transform='rotate(60 24 24)'%3E%3Cpath d='M24 24 V6'/%3E%3Cpath d='M24 12 l-4 -4 M24 12 l4 -4'/%3E%3Cpath d='M24 17 l-3.2 -3.2 M24 17 l3.2 -3.2'/%3E%3C/g%3E%3Cg transform='rotate(120 24 24)'%3E%3Cpath d='M24 24 V6'/%3E%3Cpath d='M24 12 l-4 -4 M24 12 l4 -4'/%3E%3Cpath d='M24 17 l-3.2 -3.2 M24 17 l3.2 -3.2'/%3E%3C/g%3E%3Cg transform='rotate(180 24 24)'%3E%3Cpath d='M24 24 V6'/%3E%3Cpath d='M24 12 l-4 -4 M24 12 l4 -4'/%3E%3Cpath d='M24 17 l-3.2 -3.2 M24 17 l3.2 -3.2'/%3E%3C/g%3E%3Cg transform='rotate(240 24 24)'%3E%3Cpath d='M24 24 V6'/%3E%3Cpath d='M24 12 l-4 -4 M24 12 l4 -4'/%3E%3Cpath d='M24 17 l-3.2 -3.2 M24 17 l3.2 -3.2'/%3E%3C/g%3E%3Cg transform='rotate(300 24 24)'%3E%3Cpath d='M24 24 V6'/%3E%3Cpath d='M24 12 l-4 -4 M24 12 l4 -4'/%3E%3Cpath d='M24 17 l-3.2 -3.2 M24 17 l3.2 -3.2'/%3E%3C/g%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='2.2' fill='%23e3f3ff'/%3E%3C/svg%3E") center/contain no-repeat;
+  animation:xmas-spin 1.7s linear infinite;filter:drop-shadow(0 0 2px rgba(150,205,255,.6))}
+@keyframes xmas-spin{to{transform:rotate(360deg)}}
+
+/* Tinsel / garland down the sidebar rail */
+/* vertical fairy-light garland down the sidebar rail — pixel bulbs on a cord */
+#xmas-garland{position:fixed;left:0;top:0;width:28px;height:100vh;z-index:2600;pointer-events:none}
+#xmas-garland .xmas-cord{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+#xmas-garland .xg{position:absolute;width:10px;height:14px;background-position:center;background-repeat:no-repeat;background-size:contain;image-rendering:pixelated;animation:xl-tw 1.9s infinite}
+
+/* Jingle toggle */
+#xmas-jingle-btn{position:fixed;right:14px;bottom:14px;z-index:9600;width:38px;height:38px;border-radius:50%;border:1px solid #2a4433;background:#122017;color:#8fae94;font-size:18px;line-height:1;cursor:pointer;pointer-events:auto;box-shadow:0 2px 6px rgba(0,0,0,.4);opacity:.55;transition:.2s;display:flex;align-items:center;justify-content:center}
+#xmas-jingle-btn svg{width:22px;height:22px;display:block}
+#xmas-jingle-btn:hover{opacity:1}
+#xmas-jingle-btn.on{color:#f5c451;opacity:1;border-color:#f5c451;box-shadow:0 0 10px rgba(245,196,81,.5)}
+
+/* Snowman empty-state */
+.xmas-empty{display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 0}
+.xmas-empty svg{width:90px;height:auto;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.xmas-empty-msg{color:#8fae94;font-size:15px;text-align:center}
+#xmas-empty-agents{position:fixed;left:56px;right:0;top:140px;z-index:20;display:none;flex-direction:column;align-items:center;gap:14px;pointer-events:none}
+#xmas-empty-agents svg{width:120px;height:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+#xmas-empty-agents .xmas-empty-msg{color:#9fc0a4;font-size:18px}
+
+/* Snow canvas */
+#xmas-snow{position:fixed;inset:0;z-index:9000;pointer-events:none;opacity:1;transition:opacity 1.4s ease}
+#xmas-snow.fading{opacity:0}
+
+/* Search magnifier -> little wreath */
+i.xmas-iconswap-wreath{position:relative}
+i.xmas-iconswap-wreath::before{content:"" !important}
+.xmas-wreath{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.xmas-wreath svg{width:1.3em;height:1.3em;display:block}
+
+/* Payloads -> gift that pops open on click */
+i.xmas-iconswap-giftbox{position:relative}
+i.xmas-iconswap-giftbox::before{content:"" !important}
+.xmas-giftbox{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.xmas-giftbox svg{width:1.3em;height:1.3em;display:block;overflow:visible}
+.xmas-giftbox .gb-lid{transform-box:fill-box;transform-origin:18% 95%;transition:transform .18s ease}
+.xmas-giftbox:hover .gb-lid{transform:translateY(-1px) rotate(-7deg)}
+.xmas-giftbox svg.popping .gb-lid{animation:xmas-giftpop .6s ease}
+.xmas-giftbox svg.popping .gb-spark{animation:xmas-giftspark .6s ease}
+@keyframes xmas-giftpop{0%{transform:none}25%{transform:translateY(-4px) rotate(-18deg)}60%{transform:translateY(-4px) rotate(-18deg)}100%{transform:none}}
+@keyframes xmas-giftspark{0%{opacity:0;transform:translateY(3px) scale(.4)}45%{opacity:1;transform:translateY(-1px) scale(1)}100%{opacity:0;transform:translateY(-4px) scale(.7)}}
+
+/* Festive sidebar nav icons */
+i.xmas-iconswap-nav{position:relative;overflow:visible}
+i.xmas-iconswap-nav::before{content:"" !important}
+.xmas-navicon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.xmas-navicon{overflow:visible}
+.xmas-navicon svg{width:1.62em;height:1.62em;display:block;transform-box:fill-box;transform-origin:center}
+/* Sidebar nav rail icons: larger so they read clearly */
+.v-list--nav .xmas-navicon svg{width:2em;height:2em}
+.v-list--nav .v-list-item__prepend .xmas-iconswap-nav,.v-list--nav .v-list-item__prepend{overflow:visible}
+.xmas-osbadge{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:visible}
+.xmas-osbadge svg{width:1.15em;height:1.15em;display:block}
+.xmas-osbadge image{image-rendering:pixelated}
+
+/* Pre-hide Tuoni's own glyphs for every icon we swap, so the defaults never flash
+   before our festive ones mount (the overlay <span> is added by the JS). */
+a[href="/agents"] i[class*="mdi-"]::before,
+a[href="/listeners"] i[class*="mdi-"]::before,
+a[href="/files"] i[class*="mdi-"]::before,
+a[href="/users"] i[class*="mdi-"]::before,
+a[href="/plugins"] i[class*="mdi-"]::before,
+a[href="/commands"] i[class*="mdi-"]::before,
+a[href="/payloads"] i[class*="mdi-"]::before,
+a[href="/jobs"] i[class*="mdi-"]::before,
+button[title="Hosts"] i[class*="mdi-"]::before,
+button[title="Credentials"] i[class*="mdi-"]::before,
+button[title="Agents Table"] i[class*="mdi-"]::before,
+button[title="Compromised Graph"] i[class*="mdi-"]::before{content:"" !important}
+
+/* Each sidebar icon comes alive on hover, like the payload gift */
+.v-list-item:hover .xanim-navbell svg,a:hover .xanim-navbell svg{transform-origin:top center;animation:xa-swing .8s ease infinite}
+.v-list-item:hover .xanim-navglobe svg,a:hover .xanim-navglobe svg{animation:xa-shake .5s ease infinite}
+.v-list-item:hover .xanim-navginger svg,a:hover .xanim-navginger svg{animation:xa-wiggle .6s ease infinite}
+.v-list-item:hover .xanim-navelf svg,a:hover .xanim-navelf svg{animation:xa-bob .7s ease infinite}
+.v-list-item:hover .xanim-navparcel svg,a:hover .xanim-navparcel svg{animation:xa-jump .55s ease}
+.v-list-item:hover .xanim-navsack svg,a:hover .xanim-navsack svg{transform-origin:bottom center;animation:xa-squash .5s ease}
+.v-list-item:hover .xanim-navscroll svg,a:hover .xanim-navscroll svg{transform-origin:top center;animation:xa-unfurl .45s ease}
+@keyframes xa-swing{0%,100%{transform:rotate(0)}20%{transform:rotate(13deg)}40%{transform:rotate(-10deg)}60%{transform:rotate(6deg)}80%{transform:rotate(-3deg)}}
+@keyframes xa-shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}50%{transform:rotate(7deg)}75%{transform:rotate(-5deg)}}
+@keyframes xa-wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(9deg)}75%{transform:rotate(-9deg)}}
+@keyframes xa-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes xa-jump{0%,100%{transform:translateY(0) scaleY(1)}30%{transform:translateY(-4px) scaleY(1.05)}60%{transform:translateY(0) scaleY(.96)}}
+@keyframes xa-squash{0%,100%{transform:scale(1,1)}30%{transform:scale(1.12,.86)}60%{transform:scale(.94,1.06)}}
+@keyframes xa-unfurl{0%{transform:scaleY(.72)}55%{transform:scaleY(1.06)}100%{transform:scaleY(1)}}
+
+/* Toolbar toggle icons come alive on hover too */
+button:hover .xanim-globehost svg{animation:xa-shake .55s ease infinite}
+button:hover .xanim-graphnode svg{animation:xa-shake .6s ease infinite}
+button:hover .xanim-keycred svg{transform-origin:center;animation:xa-keyturn .75s ease infinite}
+button:hover .xanim-gridcal svg{animation:xa-jump .55s ease}
+@keyframes xa-keyturn{0%,100%{transform:rotate(0)}30%{transform:rotate(18deg)}65%{transform:rotate(-12deg)}}
+
+/* Frosty stale beacons — a light freeze that deepens the longer a beacon stays quiet.
+   JS sets --fl 1..4 and a tuned intensity --k (0..1) on the row (day→week→month→year).
+   The rule below only supplies a fallback --k for the brief moment before JS runs. */
+tr.xmas-frost{--k:.86}
+tr.xmas-frost td{
+  background-image:
+    radial-gradient(circle at 18% 32%, rgba(255,255,255,calc(.06 + .20*var(--k))) 0 1.1px, transparent 1.7px),
+    radial-gradient(circle at 64% 68%, rgba(224,242,255,calc(.05 + .17*var(--k))) 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 42% 85%, rgba(205,232,255,calc(.05 + .16*var(--k))) 0 1.1px, transparent 1.6px),
+    radial-gradient(circle at 85% 22%, rgba(255,255,255,calc(.04 + .15*var(--k))) 0 1px, transparent 1.5px),
+    linear-gradient(115deg, rgba(198,229,255,calc(.07 + .22*var(--k))), rgba(232,247,255,.05) 45%, rgba(182,220,255,calc(.05 + .19*var(--k))));
+  background-size:calc(30px - 10px*var(--k)) calc(24px - 7px*var(--k)),calc(34px - 11px*var(--k)) calc(27px - 8px*var(--k)),calc(26px - 8px*var(--k)) calc(22px - 6px*var(--k)),calc(31px - 10px*var(--k)) calc(25px - 7px*var(--k)),auto;
+  box-shadow:inset 0 1px 0 rgba(208,236,255,calc(.24 + .46*var(--k))),inset 0 -1px 0 rgba(168,210,255,calc(.16 + .3*var(--k)));
+  filter:saturate(calc(.96 - .42*var(--k))) brightness(calc(1 - .11*var(--k)))}
+tr.xmas-frost td:first-child{box-shadow:inset 3px 0 0 rgba(150,205,255,calc(.36 + .36*var(--k))),inset 0 1px 0 rgba(208,236,255,calc(.24 + .46*var(--k))),inset 0 -1px 0 rgba(168,210,255,calc(.16 + .3*var(--k)))}
+tr.xmas-frost:hover td{filter:saturate(.9) brightness(1.03)}
+
+
+/* Rudolph's golden sparkle trail */
+.xmas-spark{position:absolute;z-index:3999;pointer-events:none;width:var(--sz,4px);height:var(--sz,4px);border-radius:50%;
+  background:radial-gradient(circle,#fff 0%,#ffe08a 45%,rgba(255,200,90,0) 100%);animation:xmas-sparkfade .65s ease forwards}
+@keyframes xmas-sparkfade{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.3) translateY(7px)}}
+
+/* Candy-cane terminal cursor: keeps a clear block shape (reads as a cursor) with
+   gently sliding red/white stripes, instead of the old flame that was hard to read. */
+.terminal .cursor{background:transparent !important;color:transparent !important;min-width:13px !important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='7' y='2' width='2' height='12' fill='%23dff2ff'/%3E%3Crect x='2' y='7' width='12' height='2' fill='%23dff2ff'/%3E%3Crect x='4' y='4' width='2' height='2' fill='%23a8d8ff'/%3E%3Crect x='10' y='4' width='2' height='2' fill='%23a8d8ff'/%3E%3Crect x='4' y='10' width='2' height='2' fill='%23a8d8ff'/%3E%3Crect x='10' y='10' width='2' height='2' fill='%23a8d8ff'/%3E%3Crect x='6' y='6' width='4' height='4' fill='%23ffffff'/%3E%3C/svg%3E") !important;
+  background-size:contain !important;background-position:center !important;background-repeat:no-repeat !important;image-rendering:pixelated;
+  border-radius:0 !important;box-shadow:none !important;
+  animation:xmas-candycursor 1.3s steps(1) infinite !important}
+@keyframes xmas-candycursor{0%,60%{opacity:1}61%,100%{opacity:.3}}
+
+/* Holly sprig by the terminal prompt */
+.xmas-prompt .xmas-holly{position:absolute;left:0;top:33px;width:19px;height:19px;z-index:6;pointer-events:none;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+.xmas-prompt .xmas-holly svg{width:19px;height:19px;display:block}
+
+/* Festive toasts */
+.xmas-toast{position:relative;overflow:hidden;border-radius:12px !important;padding-left:20px !important;
+  box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18) !important}
+.xmas-toast::before{content:"";position:absolute;left:0;top:0;bottom:0;width:9px;z-index:2;
+  background:repeating-linear-gradient(-45deg,#e5484d 0 7px,#fff 7px 14px);box-shadow:1px 0 4px rgba(0,0,0,.3)}
+.xmas-toast .v-snackbar__content,.v-snackbar__content:has(.xmas-toasticon){display:flex;align-items:center;gap:11px}
+.xmas-toasticon{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;
+  border-radius:50%;background:radial-gradient(circle at 38% 30%,#ffffff,#e7eef2);
+  box-shadow:0 2px 5px rgba(0,0,0,.3),inset 0 0 0 1.5px rgba(255,255,255,.85),inset 0 -2px 4px rgba(0,0,0,.12)}
+.xmas-toasticon svg{width:23px;height:23px;display:block}
+
+/* Twinkle on the connection-status bauble */
+.server-dot.xmas-bauble{animation:xmas-twinkle 2.6s ease-in-out infinite}
+@keyframes xmas-twinkle{0%,100%{box-shadow:0 0 5px rgba(65,195,89,.55)}50%{box-shadow:0 0 10px 2px rgba(130,255,160,.9)}}
+.server-dot.xmas-bauble::after{animation:xmas-twinkle-glint 2.6s ease-in-out infinite}
+@keyframes xmas-twinkle-glint{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.3)}}
+
+/* Christmas-light shimmer across the selected beacon row */
+tr.active-agent-row{position:relative;
+  background-image:linear-gradient(90deg,rgba(229,72,77,0) 0%,rgba(229,72,77,.14) 18%,rgba(255,213,104,.14) 36%,rgba(65,195,89,.14) 54%,rgba(92,200,255,.14) 72%,rgba(229,72,77,0) 100%) !important;
+  background-size:220% 100% !important;background-repeat:no-repeat !important;animation:xmas-rowshimmer 4.5s linear infinite}
+tr.active-agent-row td:first-child{box-shadow:inset 3px 0 0 rgba(255,213,104,.7)}
+@keyframes xmas-rowshimmer{0%{background-position:120% 0}100%{background-position:-120% 0}}
+
+/* Frosted-glass menus & dialogs */
+.v-menu>.v-overlay__content,.v-dialog>.v-overlay__content,.v-overlay__content:has(>.v-card){
+  backdrop-filter:blur(10px) saturate(1.25) !important;-webkit-backdrop-filter:blur(10px) saturate(1.25) !important;
+  border:1px solid rgba(190,225,255,.28) !important;box-shadow:0 10px 34px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14) !important}
+.v-menu>.v-overlay__content .v-list,.v-dialog>.v-overlay__content .v-card,.v-overlay__content:has(>.v-card)>.v-card{
+  background:rgba(18,28,22,.72) !important}
+/* Frosty sheen on cards & the terminal window */
+.v-card,.t-window{position:relative}
+.v-card::before,.t-window::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;border-radius:inherit;
+  background:linear-gradient(180deg,rgba(210,235,255,.08),rgba(210,235,255,0) 42%);
+  box-shadow:inset 0 0 0 1px rgba(190,225,255,.12)}
+
+/* Festive buttons: candy light-sweep + lift on hover (icon buttons keep their swapped icons) */
+.v-btn:not(.v-btn--icon){position:relative;overflow:hidden;transition:transform .15s ease,box-shadow .15s ease}
+.v-btn:not(.v-btn--icon):hover{transform:translateY(-1px);box-shadow:0 5px 16px rgba(0,0,0,.4)}
+.v-btn:not(.v-btn--icon)::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;pointer-events:none;z-index:1;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-18deg);transition:left .55s ease}
+.v-btn:not(.v-btn--icon):hover::after{left:130%}
+
+/* Candy-cane checkboxes: striped box + white check when ticked */
+.v-selection-control__input > .v-icon[class*="mdi-checkbox"]{color:transparent !important;position:relative}
+.v-selection-control__input > .v-icon[class*="mdi-checkbox"]::after{content:"";position:absolute;inset:3px;background:center/contain no-repeat;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3.5' y='3.5' width='17' height='17' rx='4.5' fill='none' stroke='%235f7a66' stroke-width='2'/%3E%3C/svg%3E");
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.v-selection-control--dirty .v-selection-control__input > .v-icon[class*="mdi-checkbox"]::after{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3Cpattern id='s' width='6' height='6' patternTransform='rotate(45)' patternUnits='userSpaceOnUse'%3E%3Crect width='6' height='6' fill='%23ffffff'/%3E%3Crect width='3' height='6' fill='%23e5484d'/%3E%3C/pattern%3E%3C/defs%3E%3Crect x='3' y='3' width='18' height='18' rx='4.5' fill='url(%23s)' stroke='%239e1c23' stroke-width='1.5'/%3E%3Cpath d='M7 12.4 L10.4 15.8 L17 8.3' fill='none' stroke='%23fff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+
+/* Festive NATIVE checkboxes (payload/agent selection cells, filters) -> candy box + white tick */
+input[type="checkbox"]:not(.v-selection-control__input){appearance:none;-webkit-appearance:none;width:17px;height:17px;min-width:17px;border-radius:4px;border:2px solid #4e7a5a;background:#0e1713;cursor:pointer;position:relative;vertical-align:middle;box-sizing:border-box;transition:border-color .12s,background .12s}
+input[type="checkbox"]:not(.v-selection-control__input):hover{border-color:#6ea878}
+input[type="checkbox"]:not(.v-selection-control__input):checked{border-color:#9e1c23;background:repeating-linear-gradient(45deg,#e5484d 0 4px,#ffffff 4px 8px)}
+input[type="checkbox"]:not(.v-selection-control__input):checked::after{content:"";position:absolute;left:4.5px;top:0.5px;width:4px;height:9px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(42deg);filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+input[type="checkbox"]:not(.v-selection-control__input):indeterminate{border-color:#9e1c23;background:repeating-linear-gradient(45deg,#e5484d 0 4px,#ffffff 4px 8px)}
+input[type="checkbox"]:not(.v-selection-control__input):indeterminate::after{content:"";position:absolute;left:3px;top:6px;width:9px;height:2.5px;background:#fff;border-radius:1px}
+/* Festive NATIVE radios -> green ring, glossy red bauble when picked */
+input[type="radio"]:not(.v-selection-control__input){appearance:none;-webkit-appearance:none;width:17px;height:17px;min-width:17px;border-radius:50%;border:2px solid #2f8f46;background:#0e1713;cursor:pointer;position:relative;vertical-align:middle;box-sizing:border-box;transition:border-color .12s}
+input[type="radio"]:not(.v-selection-control__input):hover{border-color:#41c359}
+input[type="radio"]:not(.v-selection-control__input):checked{border-color:#c0282d}
+input[type="radio"]:not(.v-selection-control__input):checked::after{content:"";position:absolute;inset:3px;border-radius:50%;background:radial-gradient(circle at 34% 32%,#ffb3b6,#e5484d 58%,#9e1c23);box-shadow:0 0 3px rgba(229,72,77,.5)}
+/* Festive Vuetify selection controls (mdi checkbox/radio icons), where used */
+.v-selection-control__input > .v-icon[class*="mdi-radiobox"]{color:#3aa052 !important}
+.v-selection-control--dirty .v-selection-control__input > .v-icon[class*="mdi-radiobox"]{color:#e5484d !important}
+.v-selection-control--dirty .v-selection-control__input > .v-icon[class*="mdi-checkbox"]{color:#e5484d !important}
+/* Festive text fields + dropdowns: green focus glow */
+.v-field--focused .v-field__outline{color:#41c359 !important;--v-field-border-opacity:1}
+.v-field--focused{box-shadow:0 0 0 1px rgba(65,195,89,.22)}
+.v-field--focused .v-field__outline__start,.v-field--focused .v-field__outline__notch::before,.v-field--focused .v-field__outline__notch::after,.v-field--focused .v-field__outline__end{border-color:#41c359 !important}
+/* Festive switches: snowball thumb on a muted track, green when on */
+.v-switch .v-switch__track{background:#6b3a3e !important;opacity:.6 !important}
+.v-switch .v-selection-control--dirty .v-switch__track,.v-switch.v-input--dirty .v-switch__track{background:linear-gradient(90deg,#1e7a3c,#41c359) !important;opacity:1 !important}
+.v-switch .v-switch__thumb{background:#fbffff !important;color:#fbffff !important;box-shadow:0 1px 3px rgba(0,0,0,.45) !important}
+
+/* Festive terminal chrome: subtle tab bar + candy active-tab underline */
+.tabs-header{position:relative;background:linear-gradient(180deg,rgba(205,230,255,.09),rgba(205,230,255,0)) !important;
+  box-shadow:inset 0 -1px 0 rgba(190,225,255,.22)}
+.tabs-header .v-tab__slider{height:3px !important;border-radius:2px 2px 0 0;opacity:1 !important;
+  background:repeating-linear-gradient(45deg,#e5484d 0 6px,#ffffff 6px 12px) !important}
+.tabs-header .v-tab--selected{color:#ffe6a8 !important}
+
+/* Festive compromised-graph view: glowing ornament nodes + tinsel-garland edges */
+.gly-container [data-object="link-line"]{stroke:#ffd96b !important;stroke-linecap:round !important;
+  filter:drop-shadow(0 0 3px rgba(255,210,110,.8))}
+.gly-container [data-object="link-arrow-head"],.gly-container [data-object="link-arrow-tail"]{
+  stroke:#ffd96b !important;filter:drop-shadow(0 0 2px rgba(255,210,110,.75))}
+.gly-container [data-object="node"]{filter:drop-shadow(0 2px 5px rgba(0,0,0,.55)) drop-shadow(0 0 6px rgba(255,214,120,.5))}
+.gly-container [data-object="link-label"]{fill:#ffe39a !important;filter:drop-shadow(0 1px 1px rgba(0,0,0,.7))}
+
+/* Profile page: gentle background snow behind the content (never over the text), lights hidden.
+   The flake field (background-image on .v-layout) is generated + injected by the JS so it is
+   irregular rather than an obvious tiled grid; here we keep the shared pieces. */
+body.xmas-profile #xmas-lights{display:none !important}
+@keyframes xmas-bgfall{from{background-position:0 0}to{background-position:0 460px}}
+
+/* ===================== Ambient snow + frost + winter scenery ===================== */
+/* Calm always-on winter frame. All layers are fixed, pointer-events:none, and stand
+   down during the login blizzard (body.xmas-login-active) so the two never stack. */
+body.xmas-login-active #xmas-ambient,
+body.xmas-login-active #xmas-scenery{display:none !important}
+
+/* --- Ambient drifting snow (sparse, lazy) --- */
+#xmas-ambient{position:fixed;inset:0;z-index:2550;pointer-events:none;overflow:hidden}
+.xmas-flake{position:absolute;top:-14px;will-change:transform;animation:xmas-ambfall linear infinite}
+.xmas-flake > i{display:block;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff,rgba(255,255,255,.55) 55%,rgba(255,255,255,0));
+  box-shadow:0 0 3px rgba(255,255,255,.5);will-change:transform;
+  animation:xmas-ambsway ease-in-out infinite alternate}
+@keyframes xmas-ambfall{to{transform:translateY(106vh)}}
+@keyframes xmas-ambsway{from{transform:translateX(-7px)}to{transform:translateX(7px)}}
+
+/* --- Frost bloom in the corners + a faint frosted top edge --- */
+#xmas-frost{position:fixed;inset:0;z-index:2535;pointer-events:none;
+  background:
+    radial-gradient(130px 95px at 0% 0%,rgba(205,230,255,.20),rgba(205,230,255,0) 72%),
+    radial-gradient(130px 95px at 100% 0%,rgba(205,230,255,.20),rgba(205,230,255,0) 72%),
+    radial-gradient(160px 120px at 0% 100%,rgba(205,230,255,.16),rgba(205,230,255,0) 72%),
+    radial-gradient(160px 120px at 100% 100%,rgba(205,230,255,.16),rgba(205,230,255,0) 72%),
+    linear-gradient(180deg,rgba(220,238,255,.09),rgba(220,238,255,0) 7%)}
+
+/* --- Winter scenery: icicles (top) + treeline & drift (bottom) --- */
+#xmas-scenery{position:fixed;inset:0;z-index:2540;pointer-events:none}
+#xmas-scenery .xs-ice{position:absolute;top:0;left:0;right:0;height:40px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f2fbff' stop-opacity='.95'/%3E%3Cstop offset='.55' stop-color='%23d2edff' stop-opacity='.62'/%3E%3Cstop offset='1' stop-color='%23a9d6ff' stop-opacity='.32'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='0' y='0' width='200' height='4' fill='%23eaf6ff' fill-opacity='.5'/%3E%3Cg fill='url(%23g)'%3E%3Cpath d='M10 3 Q10 14.3 14 26 Q18 14.3 18 3 Z'/%3E%3Cpath d='M27 3 Q27 7.1 30 13 Q33 7.1 33 3 Z'/%3E%3Cpath d='M45 3 Q45 18.7 50 34 Q55 18.7 55 3 Z'/%3E%3Cpath d='M65 3 Q65 9.3 68 17 Q71 9.3 71 3 Z'/%3E%3Cpath d='M88 3 Q88 12.6 92 23 Q96 12.6 96 3 Z'/%3E%3Cpath d='M117 3 Q117 6 120 11 Q123 6 123 3 Z'/%3E%3Cpath d='M135 3 Q135 15.9 140 29 Q145 15.9 145 3 Z'/%3E%3Cpath d='M157 3 Q157 8.2 160 15 Q163 8.2 163 3 Z'/%3E%3Cpath d='M178 3 Q178 13.2 182 24 Q186 13.2 186 3 Z'/%3E%3Cpath d='M195 3 Q195 6.6 198 12 Q201 6.6 201 3 Z'/%3E%3C/g%3E%3Cg stroke='%23ffffff' stroke-opacity='.5' stroke-width='.9' fill='none' stroke-linecap='round'%3E%3Cpath d='M13 5 Q13 15 14 25'/%3E%3Cpath d='M49 5 Q49 20 50 33'/%3E%3Cpath d='M91 5 Q91 14 92 22'/%3E%3Cpath d='M139 5 Q139 17 140 28'/%3E%3Cpath d='M181 5 Q181 14 182 23'/%3E%3C/g%3E%3C/svg%3E") repeat-x top/200px 40px;
+  filter:drop-shadow(0 1px 1px rgba(80,130,180,.22))}
+#xmas-scenery .xs-drift{position:absolute;bottom:0;left:0;right:0;height:54px;opacity:.6;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='d' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff' stop-opacity='.6'/%3E%3Cstop offset='1' stop-color='%23eaf3ff' stop-opacity='.92'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 18 C15 8 28 10 40 16 C55 24 68 9 82 14 C90 17 96 13 100 15 L100 40 L0 40 Z' fill='url(%23d)'/%3E%3C/svg%3E") no-repeat bottom/100% 100%}
+#xmas-scenery .xs-trees{position:absolute;bottom:0;left:0;right:0;height:96px;opacity:.68;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 100'%3E%3Crect x='26' y='86' width='8' height='12' fill='%235a3a1e'/%3E%3Cg fill='%231e5e34'%3E%3Cpolygon points='30,6 48,40 12,40'/%3E%3Cpolygon points='30,28 52,62 8,62'/%3E%3Cpolygon points='30,52 56,88 4,88'/%3E%3C/g%3E%3Cg fill='%23eef6ff' fill-opacity='.9'%3E%3Cpath d='M30 6 L38 21 Q30 17 22 21 Z'/%3E%3Cpath d='M30 28 L40 44 Q30 39 20 44 Z'/%3E%3Cpath d='M30 52 L42 69 Q30 63 18 69 Z'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 100'%3E%3Crect x='26' y='86' width='8' height='12' fill='%235a3a1e'/%3E%3Cg fill='%231e5e34'%3E%3Cpolygon points='30,6 48,40 12,40'/%3E%3Cpolygon points='30,28 52,62 8,62'/%3E%3Cpolygon points='30,52 56,88 4,88'/%3E%3C/g%3E%3Cg fill='%23eef6ff' fill-opacity='.9'%3E%3Cpath d='M30 6 L38 21 Q30 17 22 21 Z'/%3E%3Cpath d='M30 28 L40 44 Q30 39 20 44 Z'/%3E%3Cpath d='M30 52 L42 69 Q30 63 18 69 Z'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 100'%3E%3Crect x='26' y='86' width='8' height='12' fill='%235a3a1e'/%3E%3Cg fill='%231e5e34'%3E%3Cpolygon points='30,6 48,40 12,40'/%3E%3Cpolygon points='30,28 52,62 8,62'/%3E%3Cpolygon points='30,52 56,88 4,88'/%3E%3C/g%3E%3Cg fill='%23eef6ff' fill-opacity='.9'%3E%3Cpath d='M30 6 L38 21 Q30 17 22 21 Z'/%3E%3Cpath d='M30 28 L40 44 Q30 39 20 44 Z'/%3E%3Cpath d='M30 52 L42 69 Q30 63 18 69 Z'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 100'%3E%3Crect x='26' y='86' width='8' height='12' fill='%235a3a1e'/%3E%3Cg fill='%231e5e34'%3E%3Cpolygon points='30,6 48,40 12,40'/%3E%3Cpolygon points='30,28 52,62 8,62'/%3E%3Cpolygon points='30,52 56,88 4,88'/%3E%3C/g%3E%3Cg fill='%23eef6ff' fill-opacity='.9'%3E%3Cpath d='M30 6 L38 21 Q30 17 22 21 Z'/%3E%3Cpath d='M30 28 L40 44 Q30 39 20 44 Z'/%3E%3Cpath d='M30 52 L42 69 Q30 63 18 69 Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:left 22px bottom, left 78px bottom -8px, right 14px bottom, right 72px bottom -8px;
+  background-size:56px 94px, 40px 66px, 56px 94px, 40px 66px}
+
+/* ===================== New-beacon gift wrap ===================== */
+/* A fresh beacon's row appears under wrapping paper; click (or wait) to unwrap. */
+.xmas-gift-wrap{position:absolute;inset:0;z-index:20;cursor:pointer;overflow:hidden}
+.xmas-gift-wrap .gw-half{position:absolute;top:0;height:100%;width:50%;
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.16) 0 7px, rgba(255,255,255,0) 7px 15px),
+    repeating-linear-gradient(135deg, #d0342f 0 13px, #b3201c 13px 26px)}
+.xmas-gift-wrap .gw-l{left:0;border-right:1px solid rgba(0,0,0,.18)}
+.xmas-gift-wrap .gw-r{right:0}
+.xmas-gift-wrap .gw-ribbon-v{position:absolute;top:0;left:50%;transform:translateX(-50%);width:15px;height:100%;
+  background:linear-gradient(90deg,#d99f2a,#ffdd79 45%,#d99f2a);box-shadow:0 0 4px rgba(0,0,0,.3)}
+.xmas-gift-wrap .gw-ribbon-h{position:absolute;left:0;top:50%;transform:translateY(-50%);height:15px;width:100%;
+  background:linear-gradient(0deg,#d99f2a,#ffdd79 45%,#d99f2a);box-shadow:0 0 4px rgba(0,0,0,.25)}
+.xmas-gift-wrap .gw-bow{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:42px;height:31px;z-index:2;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+.xmas-gift-wrap .gw-bow svg{display:block;width:100%;height:100%}
+.xmas-gift-wrap .gw-tag{position:absolute;right:12px;top:50%;transform:translateY(-50%);z-index:2;
+  background:#fff;color:#c0282d;font:800 10px/1 system-ui,sans-serif;letter-spacing:.09em;
+  padding:3px 7px;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.xmas-gift-wrap::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(120deg,transparent 42%,rgba(255,255,255,.38) 50%,transparent 58%);
+  background-size:230% 100%;animation:xmas-wrapshimmer 2.8s linear infinite}
+@keyframes xmas-wrapshimmer{to{background-position:-230% 0}}
+/* unwrap: paper splits and slides off, ribbon/bow pop and fade */
+.xmas-gift-wrap.unwrapping{pointer-events:none}
+.xmas-gift-wrap.unwrapping::after{display:none}
+.xmas-gift-wrap.unwrapping .gw-l{animation:xmas-unwrapL .72s cubic-bezier(.5,0,.55,1) forwards}
+.xmas-gift-wrap.unwrapping .gw-r{animation:xmas-unwrapR .72s cubic-bezier(.5,0,.55,1) forwards}
+.xmas-gift-wrap.unwrapping .gw-ribbon-v,.xmas-gift-wrap.unwrapping .gw-ribbon-h,.xmas-gift-wrap.unwrapping .gw-tag{animation:xmas-wrapfade .3s ease forwards}
+.xmas-gift-wrap.unwrapping .gw-bow{animation:xmas-bowpop .5s ease forwards}
+@keyframes xmas-unwrapL{to{transform:translateX(-104%) rotate(-6deg);opacity:0}}
+@keyframes xmas-unwrapR{to{transform:translateX(104%) rotate(6deg);opacity:0}}
+@keyframes xmas-wrapfade{to{opacity:0}}
+@keyframes xmas-bowpop{35%{transform:translate(-50%,-50%) scale(1.28)}100%{transform:translate(-50%,-180%) scale(.5);opacity:0}}
+
+/* ===================== Grinch: the theme gets stolen ===================== */
+/* Each decoration is snatched — a quick pull-back, then it flies into the sack (JS sets
+   --sx/--sy = vector to the sack mouth, --spin = tumble) and shrinks as it drops in. */
+.xmas-stolen{animation:xmas-snatch .9s cubic-bezier(.5,.02,.62,1) forwards !important;
+  pointer-events:none !important;z-index:2147483645 !important;transform-origin:50% 50%}
+@keyframes xmas-snatch{
+  0%{transform:translate(0,0) scale(1) rotate(0);opacity:1}
+  15%{transform:translate(calc(var(--sx,0px) * -0.05),calc(var(--sy,0px) * -0.05 - 7px)) scale(1.08) rotate(-5deg);opacity:1}
+  78%{opacity:1}
+  100%{transform:translate(var(--sx,0px),var(--sy,0px)) scale(.05) rotate(var(--spin,320deg));opacity:0}
+}
+/* the Grinch's sack in the corner */
+#xmas-sack{position:fixed;left:14px;bottom:8px;width:96px;height:96px;z-index:2147483646;pointer-events:none;
+  transform:translateY(135%);animation:xmas-sack-in .42s cubic-bezier(.2,.8,.3,1) forwards;
+  filter:drop-shadow(0 5px 10px rgba(0,0,0,.55))}
+#xmas-sack svg{width:100%;height:100%;display:block}
+@keyframes xmas-sack-in{to{transform:translateY(0)}}
+#xmas-sack.bulge{animation:xmas-sack-bulge .28s ease}
+@keyframes xmas-sack-bulge{0%,100%{transform:translateY(0) scale(1)}45%{transform:translateY(0) scale(1.15)}}
+#xmas-sack.hoist{animation:xmas-sack-out .62s cubic-bezier(.4,0,.7,.5) forwards}
+@keyframes xmas-sack-out{0%{transform:translateY(0) rotate(0)}100%{transform:translate(-60px,145%) rotate(-14deg);opacity:0}}
+
+/* ===================== Pixel snow-crew (bottom strip) ===================== */
+#xmas-crew{position:fixed;left:0;right:0;bottom:0;height:72px;z-index:2000;pointer-events:none}
+#xmas-crew canvas{position:absolute;left:0;bottom:0;width:100%;height:100%;image-rendering:pixelated}
+/* pixel icons are delivered as <svg><image>; keep them crisp (never smoothed) */
+.xmas-navicon image, .xmas-hat image, .agent-platform image, .agent-integrity-status image{image-rendering:pixelated;image-rendering:crisp-edges}
+.agent-platform{overflow:visible}
+/* System integrity: the only animated shield — a slow gold sparkle, so the top foothold stands out */
+.xmas-int-system{position:relative}
+.xmas-int-system::after{content:"";position:absolute;right:14%;top:12%;width:3px;height:3px;background:#fff;border-radius:1px;box-shadow:0 0 2px #ffd568;pointer-events:none;animation:xmas-intspark 1.6s ease-in-out infinite}
+@keyframes xmas-intspark{0%,100%{opacity:.2}50%{opacity:1}}
+
+/* ===================== Accessibility: reduced motion / calm ===================== */
+/* Only the always-on LOOPING motion is stilled (not the whole theme) — static festive
+   decorations (hat, icons, garland, frost, baubles) stay. Applies to users who set the OS
+   "reduce motion" flag, or when the master calm class is on. */
+@media (prefers-reduced-motion: reduce){
+  .xmas-hat,
+  .xmas-int-system::after,
+  .xg,
+  .xl,
+  #xmas-ambient .xmas-flake, #xmas-ambient .xmas-flake > i,
+  .server-dot.xmas-bauble, .server-dot.xmas-bauble::after,
+  tr.active-agent-row, .v-progress-linear__determinate,
+  .terminal .cursor, .xmas-gift-wrap::after,
+  .v-progress-circular--indeterminate::before,
+  body.xmas-profile .v-layout{ animation:none !important; }
+}
+body.xmas-calm .xmas-hat,
+body.xmas-calm .xl,
+body.xmas-calm #xmas-ambient .xmas-flake, body.xmas-calm #xmas-ambient .xmas-flake > i,
+body.xmas-calm .server-dot.xmas-bauble, body.xmas-calm .server-dot.xmas-bauble::after,
+body.xmas-calm tr.active-agent-row, body.xmas-calm .v-progress-linear__determinate,
+body.xmas-calm .terminal .cursor, body.xmas-calm .xmas-gift-wrap::after,
+body.xmas-calm .v-progress-circular--indeterminate::before,
+body.xmas-calm.xmas-profile .v-layout{ animation:none !important; }
