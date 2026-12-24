@@ -21,7 +21,7 @@ button:hover .xmas-sleigh svg,i.xmas-iconswap:hover .xmas-sleigh svg{animation:x
 
 /* Fairy lights strung under the top bar */
 #xmas-lights{position:fixed;top:47px;left:0;right:0;height:0;z-index:2500;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start;padding:0 10px}
-/* the cord the bulbs hang from — a gently drooping dark-green wire */
+/* the cord the bulbs hang from â a gently drooping dark-green wire */
 #xmas-lights::before{content:"";position:absolute;left:0;right:0;top:-2px;height:8px;pointer-events:none;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 8'%3E%3Cpath d='M0 2.5 Q15 6 30 2.5' fill='none' stroke='%232d4526' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M0 2.5 Q15 6 30 2.5' fill='none' stroke='%234a7140' stroke-width='.8' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 10px top/30px 8px}
 #xmas-lights .xl{position:relative;width:8px;height:11px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--c);box-shadow:0 0 7px 1px var(--c);animation:xl-tw 1.8s infinite}
@@ -57,8 +57,6 @@ button:hover .xmas-sleigh svg,i.xmas-iconswap:hover .xmas-sleigh svg{animation:x
 
 /* Festive login / connect screen */
 #xmas-login{position:fixed;inset:0;z-index:9500;pointer-events:none}
-#xmas-login .xmas-tree{position:fixed;left:4vw;bottom:2vh;width:140px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
-#xmas-login .xmas-tree svg{width:100%;height:auto}
 
 /* Gift-wrapped download icons */
 i.xmas-iconswap-gift{position:relative}
@@ -89,7 +87,7 @@ i.xmas-iconswap-gift::before{content:"" !important}
 @keyframes xmas-spin{to{transform:rotate(360deg)}}
 
 /* Tinsel / garland down the sidebar rail */
-/* vertical fairy-light garland down the sidebar rail — pixel bulbs on a cord */
+/* vertical fairy-light garland down the sidebar rail â pixel bulbs on a cord */
 #xmas-garland{position:fixed;left:0;top:0;width:28px;height:100vh;z-index:2600;pointer-events:none}
 #xmas-garland .xmas-cord{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
 #xmas-garland .xg{position:absolute;width:10px;height:14px;background-position:center;background-repeat:no-repeat;background-size:contain;image-rendering:pixelated;animation:xl-tw 1.9s infinite}
@@ -181,8 +179,8 @@ button:hover .xanim-keycred svg{transform-origin:center;animation:xa-keyturn .75
 button:hover .xanim-gridcal svg{animation:xa-jump .55s ease}
 @keyframes xa-keyturn{0%,100%{transform:rotate(0)}30%{transform:rotate(18deg)}65%{transform:rotate(-12deg)}}
 
-/* Frosty stale beacons — a light freeze that deepens the longer a beacon stays quiet.
-   JS sets --fl 1..4 and a tuned intensity --k (0..1) on the row (day→week→month→year).
+/* Frosty stale beacons â a light freeze that deepens the longer a beacon stays quiet.
+   JS sets --fl 1..4 and a tuned intensity --k (0..1) on the row (dayâweekâmonthâyear).
    The rule below only supplies a fallback --k for the brief moment before JS runs. */
 tr.xmas-frost{--k:.86}
 tr.xmas-frost td{
@@ -393,7 +391,7 @@ body.xmas-login-active #xmas-scenery{display:none !important}
 @keyframes xmas-bowpop{35%{transform:translate(-50%,-50%) scale(1.28)}100%{transform:translate(-50%,-180%) scale(.5);opacity:0}}
 
 /* ===================== Grinch: the theme gets stolen ===================== */
-/* Each decoration is snatched — a quick pull-back, then it flies into the sack (JS sets
+/* Each decoration is snatched â a quick pull-back, then it flies into the sack (JS sets
    --sx/--sy = vector to the sack mouth, --spin = tumble) and shrinks as it drops in. */
 .xmas-stolen{animation:xmas-snatch .9s cubic-bezier(.5,.02,.62,1) forwards !important;
   pointer-events:none !important;z-index:2147483645 !important;transform-origin:50% 50%}
@@ -420,13 +418,13 @@ body.xmas-login-active #xmas-scenery{display:none !important}
 /* pixel icons are delivered as <svg><image>; keep them crisp (never smoothed) */
 .xmas-navicon image, .xmas-hat image, .agent-platform image, .agent-integrity-status image{image-rendering:pixelated;image-rendering:crisp-edges}
 .agent-platform{overflow:visible}
-/* System integrity: the only animated shield — a slow gold sparkle, so the top foothold stands out */
+/* System integrity: the only animated shield â a slow gold sparkle, so the top foothold stands out */
 .xmas-int-system{position:relative}
 .xmas-int-system::after{content:"";position:absolute;right:14%;top:12%;width:3px;height:3px;background:#fff;border-radius:1px;box-shadow:0 0 2px #ffd568;pointer-events:none;animation:xmas-intspark 1.6s ease-in-out infinite}
 @keyframes xmas-intspark{0%,100%{opacity:.2}50%{opacity:1}}
 
 /* ===================== Accessibility: reduced motion / calm ===================== */
-/* Only the always-on LOOPING motion is stilled (not the whole theme) — static festive
+/* Only the always-on LOOPING motion is stilled (not the whole theme) â static festive
    decorations (hat, icons, garland, frost, baubles) stay. Applies to users who set the OS
    "reduce motion" flag, or when the master calm class is on. */
 @media (prefers-reduced-motion: reduce){
