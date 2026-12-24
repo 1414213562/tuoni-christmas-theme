@@ -1,18 +1,8 @@
 <div align="center">
 
-```
-        ⭐
-       /  \
-      / 🎄 \
-     /______\
-    /  o  .  \
-   /  .  o  . \
-  / o  .  🎁  .\
- /_______________\
-       |||
-```
+# 🎄 Tuoni Christmas Theme 🎄
 
-# 🎅 Tuoni Christmas Theme 🎅
+#### ❄️ · ⛄ · 🎁 · ❄️ · ⛄ · 🎁 · ❄️
 
 ### *Transform your C2 into a Winter Wonderland*
 
@@ -184,13 +174,6 @@ The theme is injected via nginx's `sub_filter` directive — inserting `<link>` 
 <div align="center">
 
 ### 🎄 Merry Christmas from the Tuoni Community! 🎄
-
-```
-  *  .  *     .   *
-    .    *   .   .
-  *    ⛄⛄⛄   *
-   .  *  .  *  .
-```
 
 **[MIT License](LICENSE)** · Built with ❤️ and pixel art
 
