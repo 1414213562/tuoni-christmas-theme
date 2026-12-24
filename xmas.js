@@ -139,21 +139,6 @@
     '<circle cx="16.75" cy="3" r="1.4" fill="#ffe08a"/>' +
     '</svg>';
 
-  ART.tree =
-    '<svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">' +
-    '<rect x="52" y="128" width="16" height="18" rx="2" fill="#7a4a22"/>' +
-    '<g stroke="#1f7a37" stroke-width="1">' +
-      '<path d="M60 10 L92 56 L70 56 L98 96 L74 96 L104 134 L16 134 L46 96 L22 96 L50 56 L28 56 Z" fill="#2fae54"/>' +
-    '</g>' +
-    '<path d="M60 10 L74 30 L60 30 Z" fill="#41c359"/>' +
-    '<polygon points="60,2 64,13 76,13 66,20 70,32 60,24 50,32 54,20 44,13 56,13" fill="#ffd568" stroke="#e0a21e" stroke-width="1"/>' +
-    '<g>' +
-      '<circle cx="60" cy="46" r="4" fill="#e5484d"/><circle cx="46" cy="70" r="4" fill="#5cc8ff"/><circle cx="74" cy="72" r="4" fill="#ffd568"/>' +
-      '<circle cx="40" cy="104" r="4.5" fill="#e5484d"/><circle cx="60" cy="100" r="4.5" fill="#ffffff"/><circle cx="82" cy="106" r="4.5" fill="#5cc8ff"/>' +
-      '<circle cx="30" cy="126" r="5" fill="#ffd568"/><circle cx="60" cy="122" r="5" fill="#e5484d"/><circle cx="90" cy="126" r="5" fill="#41c359"/>' +
-    '</g>' +
-    '</svg>';
-
   ART.gift =
     '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">' +
     '<rect x="4" y="11" width="16" height="10" rx="1.4" fill="#e5484d"/>' +
@@ -513,14 +498,14 @@
       svg:function(name,vb){ return '<svg viewBox="'+(vb||'2 2 20 20')+'" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><image href="'+uri(name)+'" x="0" y="0" width="24" height="24" style="image-rendering:pixelated"/></svg>'; }
     };
   })();
-  /* pixel icon if we have one, else the original vector — never throw into a decorator */
+  /* pixel icon if we have one, else the original vector â never throw into a decorator */
   function pixOrSvg(name){ try { return PIX.has(name) ? PIX.svg(name) : ART[name]; } catch (e) { return ART[name] || ''; } }
 
   /* ======================= 1. Santa hat on logo ======================= */
   function placeHat() {
     var logo = $('img[src*="icon-white"]') || $('img[src*="icon"]') || $('.v-navigation-drawer img') || $('aside img');
     if (!logo) return;
-    /* Only the real, already-sized logo container — never an arbitrary parent, which on a
+    /* Only the real, already-sized logo container â never an arbitrary parent, which on a
        cold load can be a large unsized box that makes the hat balloon. */
     var box = logo.closest('.v-img') || logo.closest('.v-avatar');
     if (!box) return;
@@ -532,7 +517,7 @@
       if (av) av.classList.add('xmas-hat-host');
       var w = document.createElement('div');
       w.className = 'xmas-hat';
-      /* Critical size/placement is set INLINE so it holds even before xmas.css loads —
+      /* Critical size/placement is set INLINE so it holds even before xmas.css loads â
          otherwise an unstyled inline <svg> defaults to 300x150 and a giant hat flashes. */
       w.style.cssText = 'position:absolute;left:6%;top:-30%;width:92%;max-width:52px;' +
         'z-index:6;pointer-events:none;transform-origin:55% 88%;' +
@@ -557,7 +542,7 @@
   function decorateOS() {
     $$('.os-select-cell').forEach(function (cell) {
       var key = osKey(cell);
-      /* ALWAYS re-hide the original OS glyph — Vuetify re-renders the row and
+      /* ALWAYS re-hide the original OS glyph â Vuetify re-renders the row and
          un-hides it, which is why the glyph and the candy were both showing. */
       $$('span.fa-stack', cell).forEach(function (s) { s.style.display = 'none'; });
       $$('i', cell).forEach(function (i) {
@@ -800,19 +785,19 @@
       var tds = r.querySelectorAll('td');
       if (tds.length < 9) return;
       var last = (tds[8].textContent || '').toLowerCase();
-      /* Grade the freeze by how long it's been quiet: day→1 (light dusting) up to year→4 (iced over). */
+      /* Grade the freeze by how long it's been quiet: dayâ1 (light dusting) up to yearâ4 (iced over). */
       var level = /year/.test(last) ? 4 : /month/.test(last) ? 3 : /week/.test(last) ? 2 : /day/.test(last) ? 1 : 0;
       var stale = level > 0;
       r.classList.toggle('xmas-frost', stale);
       /* Whole-row light freeze now carries the meaning; drop the old single snowflake. */
       if (stale) {
         if (r.style.getPropertyValue('--fl') !== String(level)) r.style.setProperty('--fl', level);
-        /* Intensity 0..1 per tier — a steep curve so even "month" reads clearly frosty while
+        /* Intensity 0..1 per tier â a steep curve so even "month" reads clearly frosty while
            "day" stays a light dusting. Set as a plain number (not a calc) so the CSS size/alpha
            math stays simple length*number and scales correctly. */
         var k = ({ 1: 0.3, 2: 0.64, 3: 0.86, 4: 1 })[level];
         if (r.style.getPropertyValue('--k') !== String(k)) r.style.setProperty('--k', k);
-        var tip = 'Frosty — quiet for ' + ((last.trim()) || 'a while');
+        var tip = 'Frosty â quiet for ' + ((last.trim()) || 'a while');
         if (r.title !== tip) r.title = tip;
       } else {
         if (r.style.getPropertyValue('--fl')) r.style.removeProperty('--fl');
@@ -872,7 +857,7 @@
     }, true);
   }
 
-  /* ======================= 14b. 'grinch' easter egg — steals the whole theme ======================= */
+  /* ======================= 14b. 'grinch' easter egg â steals the whole theme ======================= */
   /* Type "grinch": every decoration is yanked away one group at a time, as if swiped into a
      sack, then the stylesheet is switched off. The theme is gone until the page is reloaded. */
   function grinchSteal() {
@@ -930,7 +915,7 @@
       $$('link[href*="/xmas/"], link[href*="xmas.css"]').forEach(function (l) { l.disabled = true; });
       var ps = document.getElementById('xmas-profile-snow-css'); if (ps) ps.remove();
       /* de-festive the tab, too */
-      document.title = document.title.replace(/^🎄\s*/, '');
+      document.title = document.title.replace(/^ð\s*/, '');
       var fav = document.querySelector('link[rel~="icon"][data-xmas="1"]'); if (fav) fav.remove();
       if (sack) { sack.classList.add('hoist'); setTimeout(function () { if (sack.parentNode) sack.parentNode.removeChild(sack); }, 650); }
       grinchNote();
@@ -938,7 +923,7 @@
   }
   function grinchToast(text) {
     var n = document.createElement('div');
-    /* inline styles only — during a steal the stylesheet is off */
+    /* inline styles only â during a steal the stylesheet is off */
     n.style.cssText = 'position:fixed;left:50%;top:18px;transform:translateX(-50%) translateY(-14px);' +
       'z-index:2147483647;background:rgba(20,28,24,.92);color:#cfe9d6;font:600 13px/1.4 system-ui,sans-serif;' +
       'padding:9px 15px;border-radius:9px;box-shadow:0 6px 20px rgba(0,0,0,.45);opacity:0;' +
@@ -949,10 +934,10 @@
     setTimeout(function () { n.style.opacity = '0'; n.style.transform = 'translateX(-50%) translateY(-14px)'; }, 5200);
     setTimeout(function () { if (n.parentNode) n.parentNode.removeChild(n); }, 5800);
   }
-  function grinchNote() { grinchToast('😼 The Grinch swiped the decorations — type "santa" to bring Christmas back.'); }
+  function grinchNote() { grinchToast('ð¼ The Grinch swiped the decorations â type "santa" to bring Christmas back.'); }
 
   /* 'santa' after a steal puts everything back (no reload): turn the stylesheet back on,
-     clear the flag, and let the decorators rebuild — then a festive welcome-back flourish. */
+     clear the flag, and let the decorators rebuild â then a festive welcome-back flourish. */
   function grinchRestore() {
     if (!stolen) return;
     stolen = false;
@@ -961,7 +946,7 @@
     refresh();                 /* rebuilds lights, garland, hat, icons, frost rows, favicon/title, etc. */
     try { crew.init(); } catch (e) {}       /* bring the snowmen back too */
     startSnow(); flyPast(); playJingle();   /* Christmas returns */
-    grinchToast('🎅 Christmas is back! 🎄');
+    grinchToast('ð Christmas is back! ð');
   }
 
   /* ======================= 6. Fairy lights across the top bar ======================= */
@@ -979,7 +964,7 @@
 
   /* ======================= 7. Festive favicon + title ======================= */
   function festiveMeta() {
-    if (!/^🎄/.test(document.title)) document.title = '🎄 ' + document.title.replace(/^🎄\s*/, '');
+    if (!/^ð/.test(document.title)) document.title = 'ð ' + document.title.replace(/^ð\s*/, '');
     var href = 'data:image/svg+xml,' + encodeURIComponent(
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">' +
       '<rect x="2" y="11" width="12" height="3" fill="#ffffff"/>' +
@@ -1134,7 +1119,7 @@
     if (rr.width < 60 || rh < 12) return;   /* not laid out yet, or a 0-height spacer row */
     var w = document.createElement('div');
     w.className = 'xmas-gift-wrap';
-    w.title = 'A new beacon arrived — click to unwrap!';
+    w.title = 'A new beacon arrived â click to unwrap!';
     w.innerHTML =
       '<span class="gw-half gw-l"></span><span class="gw-half gw-r"></span>' +
       '<span class="gw-ribbon-v"></span><span class="gw-ribbon-h"></span>' +
@@ -1223,7 +1208,7 @@
   function festiveLogin() {
     /* real login/connect screen: a password field and no app toolbar. The profile page
        also has a password field (change password) and hides the toolbar, so it is excluded
-       by its own path — the login screen is never at /profile. (The connect screen keeps the
+       by its own path â the login screen is never at /profile. (The connect screen keeps the
        server sidebar, so we must NOT key off the sidebar's presence.) */
     var isLogin = !!document.querySelector('input[type=password]')
       && !document.querySelector('header.v-toolbar, .v-app-bar')
@@ -1235,7 +1220,7 @@
       syncLoginShelf();
       if (!greet) {
         greet = document.createElement('div'); greet.id = 'xmas-login';
-        greet.innerHTML = '<div class="xmas-tree">' + ART.tree + '</div>';
+        greet.innerHTML = '';
         document.body.appendChild(greet);
       }
     } else {
@@ -1332,7 +1317,7 @@
       o.start(t); o.stop(t + 0.38);
     });
   }
-  /* a shaken cluster of sleigh bells — used by the 'santa' easter egg */
+  /* a shaken cluster of sleigh bells â used by the 'santa' easter egg */
   function playSleighBells() {
     if (!jingleOn) return; unlockAudio(); if (!actx) return;
     var now = actx.currentTime;
@@ -1343,7 +1328,7 @@
       });
     }
   }
-  /* a quick whoosh + two bells — used when a command is sent (Rudolph dashes) */
+  /* a quick whoosh + two bells â used when a command is sent (Rudolph dashes) */
   function playDash() {
     if (!jingleOn) return; unlockAudio(); if (!actx) return;
     var now = actx.currentTime;
@@ -1380,12 +1365,12 @@
 
   /* ======================= 14. Snowman empty-state ======================= */
   function snowmanHTML() {
-    return (PIX.has('snowman') ? PIX.svg('snowman', '0 0 24 24') : ART.snowman) + '<div class="xmas-empty-msg">No beacons yet — Santa’s still loading the sleigh 🛷</div>';
+    return (PIX.has('snowman') ? PIX.svg('snowman', '0 0 24 24') : ART.snowman) + '<div class="xmas-empty-msg">No beacons yet â Santaâs still loading the sleigh ð·</div>';
   }
   /* The agents table unmounts both when there are genuinely no beacons AND for the first
      second or two of every page load / route change (while the app is still fetching). We
      only want the snowman in the first case, so we wait until the table has been absent a
-     couple of seconds and the app isn't showing a loading spinner — otherwise a big snowman
+     couple of seconds and the app isn't showing a loading spinner â otherwise a big snowman
      flashes over the app's own loader on reload. */
   var lastTableSeen = Date.now(), wasOnAgents = false;
   function emptyStates(force) {
@@ -1419,7 +1404,7 @@
   /* ======================= 17. Background snow on the profile page ======================= */
   /* The snow is painted as the .v-layout background-image (the only layer that shows behind
      the opaque layout bg yet under the cards, so the reading text stays clear). We generate
-     an irregular flake field once — scattered positions + mixed sizes read as snow, not a grid. */
+     an irregular flake field once â scattered positions + mixed sizes read as snow, not a grid. */
   function buildProfileSnow() {
     if (document.getElementById('xmas-profile-snow-css')) return;
     var seed = 1337;
@@ -1562,7 +1547,7 @@
     buildProfileSnow();
     refresh();
     /* Swap icons the instant the app renders them (debounced), so Tuoni's default
-       icons don't linger before ours — the CSS pre-hides them meanwhile. */
+       icons don't linger before ours â the CSS pre-hides them meanwhile. */
     var moTimer = null;
     new MutationObserver(function () {
       if (stolen || moTimer) return;
