@@ -2,7 +2,7 @@
 
 A festive client-side theme mod that transforms the Tuoni C2 UI into a Christmas wonderland — with zero changes to Tuoni's source code.
 
-![Agents Dashboard](screenshots/xmas-theme-hero.jpg)
+![Agents Dashboard](screenshots/xmas-theme-agents-dashboard.jpg)
 
 ## Features
 
