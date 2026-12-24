@@ -2,12 +2,12 @@
 
 A festive client-side theme mod that transforms the Tuoni C2 UI into a Christmas wonderland — with zero changes to Tuoni's source code.
 
-![Agents Dashboard](screenshots/xmas-theme-agents-dashboard.jpg)
+![Agents Dashboard](screenshots/xmas-theme-hero.jpg)
 
 ## Features
 
 **Visual overhaul**
-- 100+ hand-drawn 24x24 pixel art icons replace every navigation, OS, integrity, and brand icon
+- 100+ hand-drawn 24×24 pixel art icons replace every navigation, OS, integrity, and brand icon
 - Santa hat on the Tuoni logo
 - Twinkling fairy lights across the top of every page
 - Wavy garland with multicolour bulbs down the sidebar
@@ -18,10 +18,8 @@ A festive client-side theme mod that transforms the Tuoni C2 UI into a Christmas
 
 **Interactive features**
 - Three clickable snowmen in the bottom corner with randomised accessories
-- **Grinch easter egg** — type `grinch` anywhere to watch him steal all the decorations; type `santa` to bring them back
+- Hidden easter eggs — try clicking around and typing things...
 - Jingle bell notification indicator
-
-![Sidebar Icons](screenshots/xmas-theme-sidebar-icons.png)
 
 ## Quick Install
 
@@ -109,14 +107,9 @@ The `proxy_set_header Accept-Encoding ""` directive disables compression between
 
 ## Demo
 
-### Navigation Tour
-![Navigation Tour](screenshots/xmas-theme-navigation-tour.gif)
+Check out the interactive snowmen and explore the UI for hidden easter eggs!
 
-### Snowmen
-![Snowmen](screenshots/xmas-theme-snowmen.gif)
-
-### Grinch Easter Egg
-![Grinch Easter Egg](screenshots/xmas-theme-grinch-easter-egg.gif)
+https://github.com/1414213562/tuoni-christmas-theme/raw/main/screenshots/xmas-snowmen-demo.mp4
 
 ## Licence
 
